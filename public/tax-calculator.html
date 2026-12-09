@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Free 2026 calculator. See your take-home pay after federal and state taxes, then what is left after rent and living costs in 15 US cities. Compare two cities.">
+<title>Take-home pay and cost of living calculator, 2026 | Nikita Nikitin</title>
+<link rel="canonical" href="https://www.nnikitin.com/tax-calculator">
+<meta name="author" content="Nikita Nikitin">
+<meta name="theme-color" content="#bfe7f8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nikita Nikitin">
+<meta property="og:title" content="Take-home pay and cost of living calculator, 2026">
+<meta property="og:description" content="Free 2026 calculator. See your take-home pay after federal and state taxes, then what is left after rent and living costs in 15 US cities. Compare two cities.">
+<meta property="og:url" content="https://www.nnikitin.com/tax-calculator">
+<meta property="og:image" content="https://www.nnikitin.com/tax-calculator-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Isometric houses for Seattle, San Francisco and New York with their monthly cost of living, next to the title Tax and cost of living calculator.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Take-home pay and cost of living calculator, 2026">
+<meta name="twitter:description" content="Free 2026 calculator. See your take-home pay after federal and state taxes, then what is left after rent and living costs in 15 US cities. Compare two cities.">
+<meta name="twitter:image" content="https://www.nnikitin.com/tax-calculator-og.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky: #bfe7f8;
+  --ink: #16301b;
+  --ink-soft: #3c5a40;
+  --panel: #ffffff;
+  --line: #d9e8d2;
+  --chip: #ffffff;
+  --chip-hover: #fff3c4;
+  --accent: #e5483b;
+  --field: #f6faf3;
+  --good: #1f7a3d;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sky: #12233b; --ink: #eef6e6; --ink-soft: #b8cdb5; --panel: #1d2f26; --line: #355043; --chip: #1d2f26; --chip-hover: #2b4437; --field: #16261e; --good: #7fd69a;
+  }
+}
+:root[data-theme="dark"] {
+  --sky: #12233b; --ink: #eef6e6; --ink-soft: #b8cdb5; --panel: #1d2f26; --line: #355043; --chip: #1d2f26; --chip-hover: #2b4437; --field: #16261e; --good: #7fd69a;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--sky); color: var(--ink); font-family: 'Nunito', system-ui, sans-serif; line-height: 1.55; }
+button, input, select { font: inherit; color: inherit; }
+h1, h2, h3 { font-family: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif; font-weight: 600; margin: 0; letter-spacing: 0.005em; }
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px 40px; }
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--chip); border: 0; border-radius: 999px; padding: 7px 15px; font-weight: 700; font-size: 0.92rem; cursor: pointer; text-decoration: none; color: var(--ink); box-shadow: 0 2px 0 rgba(22, 48, 27, 0.18); transition: transform .15s, background-color .15s; }
+.chip:hover { background: var(--chip-hover); transform: translateY(-2px); }
+.chip:focus-visible, .field input:focus-visible, .field select:focus-visible, .src a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chip[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+.hero { text-align: center; margin: 6px 0 18px; }
+.hero svg { display: block; width: 100%; height: auto; max-height: 250px; margin: 0 auto 6px; }
+.hero h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.1; }
+.hero p { margin: 8px 0 0; color: var(--ink-soft); font-size: 1.05rem; }
+.tag text { font-family: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif; font-weight: 600; font-size: 13px; fill: #16301b; }
+
+.card { background: var(--panel); border: 2px solid var(--line); border-radius: 22px; padding: 22px; margin-top: 16px; }
+.card > h2 { font-size: 1.25rem; margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.field.full { grid-column: 1 / -1; }
+.field label { display: block; font-weight: 700; font-size: 0.92rem; margin-bottom: 5px; }
+.field .box { position: relative; }
+.field .box span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); font-weight: 700; pointer-events: none; }
+.field input, .field select { width: 100%; height: 46px; border: 2px solid var(--line); border-radius: 14px; background: var(--field); padding: 0 14px; }
+.field input { padding-left: 28px; font-variant-numeric: tabular-nums; }
+.field select { appearance: none; -webkit-appearance: none; padding-right: 46px; cursor: pointer; }
+.field .box.sel::after { content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; border-right: 2.5px solid var(--ink-soft); border-bottom: 2.5px solid var(--ink-soft); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.field .box.plain input { padding-left: 14px; }
+.field .box.pct span { left: auto; right: 14px; }
+.field .box.pct input { padding-left: 14px; padding-right: 34px; }
+.custom { margin-top: 16px; padding-top: 16px; border-top: 2px dotted var(--line); }
+.custom[hidden], .field[hidden] { display: none; }
+.custom > p { margin: 0 0 12px; color: var(--ink-soft); font-size: 0.92rem; }
+.field small { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 0.8rem; min-height: 1.2em; }
+.field small.warn { color: var(--accent); font-weight: 700; }
+
+.cities { display: flex; flex-wrap: wrap; gap: 8px; }
+.cities .chip { border: 2px solid var(--line); box-shadow: none; }
+.cities .chip[aria-pressed="true"] { border-color: var(--accent); }
+.cityinfo { margin: 16px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 0.95rem; }
+.cityinfo dt { color: var(--ink-soft); }
+.cityinfo dd { margin: 0; font-weight: 700; }
+
+.compare { display: flex; gap: 12px; align-items: flex-end; margin-top: 16px; padding-top: 16px; border-top: 2px dotted var(--line); }
+.compare .field { flex: 1; min-width: 0; }
+.compare .chip { height: 46px; border: 2px solid var(--line); box-shadow: none; white-space: nowrap; }
+.compare .chip[hidden] { display: none; }
+.cmp .lead { margin: 0 0 12px; font-size: 1.05rem; }
+.cmp .lead strong { color: var(--good); }
+.cmp .lead strong.neg { color: var(--accent); }
+.cmp .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
+.cmp .tools .chip { border: 2px solid var(--line); box-shadow: none; padding: 5px 13px; font-size: .88rem; }
+.cmp .tools .chip[aria-pressed="true"] { border-color: var(--accent); }
+.cmp .tools span { font-size: .85rem; color: var(--ink-soft); flex: 1 1 220px; }
+.cmpgrid { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 7px 18px; align-items: baseline; }
+.cmpgrid > * { font-variant-numeric: tabular-nums; }
+.cmpgrid .h { font-family: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif; font-weight: 600; text-align: right; }
+.cmpgrid .l { color: var(--ink-soft); }
+.cmpgrid .v { font-weight: 700; text-align: right; white-space: nowrap; }
+.cmpgrid .line { grid-column: 1 / -1; border-top: 2px solid var(--line); margin: 3px 0; }
+.cmpgrid .win { color: var(--good); }
+.cmpgrid .l.strong { color: var(--ink); font-weight: 700; }
+.results { opacity: 0; transform: translateY(10px) scale(.98); transition: opacity .25s, transform .3s cubic-bezier(.2, .8, .2, 1); }
+.results.show { opacity: 1; transform: none; }
+.block { border: 2px dotted var(--line); border-radius: 16px; padding: 14px 16px; margin-top: 14px; }
+.block h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.row span:first-child { color: var(--ink-soft); }
+.row span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row.sum { border-top: 2px solid var(--line); margin-top: 6px; padding-top: 9px; }
+.row.sum span:first-child { color: var(--ink); font-weight: 700; }
+.row.big span { font-family: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif; font-weight: 600; font-size: 1.5rem; color: var(--good); }
+.row.big.neg span { color: var(--accent); }
+.about > h2 { font-size: 1.25rem; margin: 0 0 10px; }
+.about > h2 + p { margin-top: 0; }
+.about h3 { font-size: 1.02rem; margin: 18px 0 4px; }
+.about p { margin: 0 0 10px; color: var(--ink-soft); }
+.about h2.second { margin-top: 24px; padding-top: 20px; border-top: 2px dotted var(--line); }
+.note { margin: 10px 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+.src { margin-top: 16px; font-size: 0.82rem; color: var(--ink-soft); }
+.src a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.src p { margin: 0 0 8px; }
+
+@media (max-width: 640px) {
+  .wrap { padding: 12px 12px 32px; }
+  .card { padding: 16px; }
+  .grid { grid-template-columns: 1fr; }
+  .cmpgrid { gap: 7px 12px; }
+  .compare { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .results, .chip { transition: none; }
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Tax and cost of living calculator",
+   "url": "https://www.nnikitin.com/tax-calculator",
+   "description": "Free 2026 calculator. See your take-home pay after federal and state taxes, then what is left after rent and living costs in 15 US cities. Compare two cities.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "image": "https://www.nnikitin.com/tax-calculator-og.png",
+   "author": {
+    "@type": "Person",
+    "name": "Nikita Nikitin",
+    "url": "https://www.nnikitin.com/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How is take-home pay calculated?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The calculator starts with your annual gross salary and subtracts your pre-tax contributions, federal income tax, state income tax, Social Security and Medicare. It uses the 2026 federal brackets and the standard deduction for your filing status: $16,100 for single filers, $32,200 for married couples filing jointly and $24,150 for heads of household."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which taxes are included?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Federal income tax, state income tax, Social Security at 6.2% on wages up to $184,500, and Medicare at 1.45% plus the extra 0.9% on high incomes. State tax covers California, New York, Washington, Massachusetts, Texas, Colorado, Florida, Illinois, Oregon, Tennessee, Arizona, Georgia and North Carolina, and New York City’s local income tax is included. Tax credits, itemized deductions and other local taxes are not."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where do the cost of living numbers come from?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They are Numbeo’s household estimates for one person, from a snapshot taken on 1 June 2026. Rent is a one-bedroom apartment in the city centre. The other rows are utilities, groceries, transportation, and eating out, leisure and other spending. You can replace all of them with your own numbers by choosing Custom."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much is left from a $150,000 salary in San Francisco?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A single filer earning $150,000 in San Francisco pays about $45,929 in taxes in 2026, an effective rate of 30.6%, and takes home about $104,071. Typical living costs for one person come to about $63,477 a year, which leaves about $40,593, or $3,383 a month."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is $150,000 worth more in Austin than in San Francisco?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On these estimates, yes. The same $150,000 salary leaves about $74,917 a year in Austin, which is $34,324 more than in San Francisco. Texas has no state income tax and a one-bedroom in central Austin rents for about $1,970 a month, against $3,524 in San Francisco. To have the same amount left over as in San Francisco, you would need a salary of about $100,400 in Austin."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does “Scale to my spending” do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "When you enter your own costs and compare with another city, the calculator adjusts that city to your lifestyle. If your rent is 0.7 times the typical rent where you live now, it counts the other city’s rent at 0.7 times as well, and does the same for each other category."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this tax advice?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It is an estimate for planning. It assumes W-2 wages, the standard deduction and no dependents or credits. Check your own situation with a tax professional or the official IRS and state resources."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="nav" aria-label="Page">
+    <a class="chip" href="/">← Back to city</a>
+    <button class="chip" id="theme" aria-label="Switch between light and dark mode"><span id="theme-icon" aria-hidden="true">☀</span><span id="theme-text">Light</span></button>
+  </nav>
+
+  <header class="hero">
+    <svg id="scene" role="img" aria-label="Three isometric houses of growing size with monthly cost tags: Seattle in front of Mount Rainier, San Francisco in front of the Golden Gate Bridge, and New York in front of the Statue of Liberty, next to a small bank."></svg>
+    <h1>Tax and cost of living calculator</h1>
+    <p>See what you actually keep.</p>
+  </header>
+
+  <section class="card" aria-labelledby="h-income">
+    <h2 id="h-income">Income and deductions</h2>
+    <div class="grid">
+      <div class="field full">
+        <label for="gross">Annual gross income</label>
+        <div class="box"><span>$</span><input id="gross" inputmode="numeric" autocomplete="off" value="150,000"></div>
+        <small id="gross-hint">Salary before taxes, for tax year 2026.</small>
+      </div>
+      <div class="field full">
+        <label for="status">Filing status</label>
+        <div class="box sel"><select id="status">
+          <option value="single">Single</option>
+          <option value="mfj">Married filing jointly</option>
+          <option value="mfs">Married filing separately</option>
+          <option value="hoh">Head of household</option>
+        </select></div>
+      </div>
+      <div class="field">
+        <label for="k401">401(k) contribution</label>
+        <div class="box"><span>$</span><input id="k401" inputmode="numeric" autocomplete="off" value="0"></div>
+        <small id="k401-hint"></small>
+      </div>
+      <div class="field">
+        <label for="hsa">HSA contribution</label>
+        <div class="box"><span>$</span><input id="hsa" inputmode="numeric" autocomplete="off" value="0"></div>
+        <small id="hsa-hint"></small>
+      </div>
+      <div class="field full">
+        <label for="other">Other pre-tax deductions</label>
+        <div class="box"><span>$</span><input id="other" inputmode="numeric" autocomplete="off" value="0"></div>
+        <small>For example health insurance premiums paid from your paycheck.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-city">
+    <h2 id="h-city">Choose your city</h2>
+    <div class="cities" id="cities" role="group" aria-label="City"></div>
+    <div class="custom" id="custom" hidden>
+      <p>Enter your own monthly costs. They start from the city you had selected.</p>
+      <div class="grid">
+        <div class="field">
+          <label for="c-name">City name</label>
+          <div class="box plain"><input id="c-name" autocomplete="off" placeholder="Your city" maxlength="40"></div>
+        </div>
+        <div class="field">
+          <label for="c-state">State income tax</label>
+          <div class="box sel"><select id="c-state"></select></div>
+        </div>
+        <div class="field full" id="c-rate-field" hidden>
+          <label for="c-rate">Your state income tax rate</label>
+          <div class="box pct"><input id="c-rate" inputmode="decimal" autocomplete="off" value="5"><span>%</span></div>
+          <small>A flat rate, applied to income after pre-tax deductions.</small>
+        </div>
+        <div class="field">
+          <label for="c-rent">Rent or mortgage</label>
+          <div class="box"><span>$</span><input id="c-rent" inputmode="numeric" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <label for="c-utilities">Utilities</label>
+          <div class="box"><span>$</span><input id="c-utilities" inputmode="numeric" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <label for="c-groceries">Groceries</label>
+          <div class="box"><span>$</span><input id="c-groceries" inputmode="numeric" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <label for="c-transport">Transportation</label>
+          <div class="box"><span>$</span><input id="c-transport" inputmode="numeric" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <label for="c-other">Eating out, leisure and other</label>
+          <div class="box"><span>$</span><input id="c-other" inputmode="numeric" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <label for="c-sales">Sales tax rate</label>
+          <div class="box pct"><input id="c-sales" inputmode="decimal" autocomplete="off"><span>%</span></div>
+        </div>
+        <div class="field full">
+          <label for="c-base">Closest listed city to where you live now</label>
+          <div class="box sel"><select id="c-base"></select></div>
+          <small>Used when you compare, to work out what your lifestyle would cost in another city.</small>
+        </div>
+      </div>
+    </div>
+    <dl class="cityinfo" id="cityinfo"></dl>
+    <div class="compare">
+      <div class="field">
+        <label for="cmp">Compare with</label>
+        <div class="box sel"><select id="cmp"></select></div>
+      </div>
+      <button class="chip" id="swap" hidden>⇄ Swap</button>
+    </div>
+  </section>
+
+  <section class="card results" id="results" aria-labelledby="h-results" aria-live="polite">
+    <h2 id="h-results">Results</h2>
+    <div id="out"></div>
+  </section>
+
+  <section class="card about" aria-labelledby="h-how">
+    <h2 id="h-how">How this calculator works</h2>
+    <p>Enter your salary and pick a city. The calculator works out your 2026 federal and state taxes, shows your take-home pay, then subtracts a typical year of rent and living costs to show what you would have left. Add a second city to compare them side by side, or choose Custom to use your own monthly costs.</p>
+    <p>Everything runs in your browser. Nothing you type is sent or stored anywhere.</p>
+    <h2 class="second" id="h-faq">Common questions</h2>
+    <h3>How is take-home pay calculated?</h3>
+    <p>The calculator starts with your annual gross salary and subtracts your pre-tax contributions, federal income tax, state income tax, Social Security and Medicare. It uses the 2026 federal brackets and the standard deduction for your filing status: $16,100 for single filers, $32,200 for married couples filing jointly and $24,150 for heads of household.</p>
+    <h3>Which taxes are included?</h3>
+    <p>Federal income tax, state income tax, Social Security at 6.2% on wages up to $184,500, and Medicare at 1.45% plus the extra 0.9% on high incomes. State tax covers California, New York, Washington, Massachusetts, Texas, Colorado, Florida, Illinois, Oregon, Tennessee, Arizona, Georgia and North Carolina, and New York City’s local income tax is included. Tax credits, itemized deductions and other local taxes are not.</p>
+    <h3>Where do the cost of living numbers come from?</h3>
+    <p>They are Numbeo’s household estimates for one person, from a snapshot taken on 1 June 2026. Rent is a one-bedroom apartment in the city centre. The other rows are utilities, groceries, transportation, and eating out, leisure and other spending. You can replace all of them with your own numbers by choosing Custom.</p>
+    <h3>How much is left from a $150,000 salary in San Francisco?</h3>
+    <p>A single filer earning $150,000 in San Francisco pays about $45,929 in taxes in 2026, an effective rate of 30.6%, and takes home about $104,071. Typical living costs for one person come to about $63,477 a year, which leaves about $40,593, or $3,383 a month.</p>
+    <h3>Is $150,000 worth more in Austin than in San Francisco?</h3>
+    <p>On these estimates, yes. The same $150,000 salary leaves about $74,917 a year in Austin, which is $34,324 more than in San Francisco. Texas has no state income tax and a one-bedroom in central Austin rents for about $1,970 a month, against $3,524 in San Francisco. To have the same amount left over as in San Francisco, you would need a salary of about $100,400 in Austin.</p>
+    <h3>What does “Scale to my spending” do?</h3>
+    <p>When you enter your own costs and compare with another city, the calculator adjusts that city to your lifestyle. If your rent is 0.7 times the typical rent where you live now, it counts the other city’s rent at 0.7 times as well, and does the same for each other category.</p>
+    <h3>Is this tax advice?</h3>
+    <p>No. It is an estimate for planning. It assumes W-2 wages, the standard deduction and no dependents or credits. Check your own situation with a tax professional or the official IRS and state resources.</p>
+  </section>
+
+  <footer class="src">
+    <p><strong>Estimates only, not tax advice.</strong> Tax year 2026, W-2 wages, standard deduction, no credits or dependents. Head of household and married filing separately use the single schedule for state tax. City taxes other than New York City’s are not included. Joint filers are treated as one earner for Social Security.</p>
+    <p>Federal: <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill" target="_blank" rel="noopener">IRS inflation adjustments for 2026</a>. States: <a href="https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/" target="_blank" rel="noopener">Tax Foundation, 2026 state rates and brackets</a>, with Georgia updated for its May 2026 rate cut.</p>
+    <p>Living costs: <a href="https://www.numbeo.com/cost-of-living/" target="_blank" rel="noopener">Numbeo</a> household estimates for one person, snapshot of 1 June 2026. Prices are reported by users, so check rents locally. Sales tax rates are approximate combined city rates.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  /* ------------------------------------------------------------------
+     DATA. Everything a future update needs to touch is in this block.
+     Researched 30 November 2026.
+  ------------------------------------------------------------------ */
+  var TAX_YEAR = 2026;
+  var FED = {
+    std: { single: 16100, mfj: 32200, mfs: 16100, hoh: 24150 },
+    brackets: {
+      single: [[0, .10], [12400, .12], [50400, .22], [105700, .24], [201775, .32], [256225, .35], [640600, .37]],
+      mfj:    [[0, .10], [24800, .12], [100800, .22], [211400, .24], [403550, .32], [512450, .35], [768700, .37]],
+      mfs:    [[0, .10], [12400, .12], [50400, .22], [105700, .24], [201775, .32], [256225, .35], [384350, .37]],
+      hoh:    [[0, .10], [17700, .12], [67450, .22], [105700, .24], [201750, .32], [256200, .35], [640600, .37]]
+    },
+    ssRate: .062, ssBase: 184500,
+    medRate: .0145, addlMedRate: .009, addlMedOver: { single: 200000, mfj: 250000, mfs: 125000, hoh: 200000 },
+    k401: 24500, hsaSelf: 4400, hsaFamily: 8750
+  };
+
+  function progressive(income, brackets) {
+    var tax = 0;
+    for (var i = 0; i < brackets.length; i++) {
+      var lo = brackets[i][0], hi = i + 1 < brackets.length ? brackets[i + 1][0] : Infinity;
+      if (income > lo) tax += (Math.min(income, hi) - lo) * brackets[i][1];
+    }
+    return tax;
+  }
+  function flat(rate, dedSingle, dedJoint) {
+    return function (c) { return Math.max(0, c.agi - (c.joint ? dedJoint : dedSingle)) * rate; };
+  }
+
+  /* State rules. c.agi = wages minus 401(k), HSA and other pre-tax; c.joint = married filing jointly. */
+  var CA_S = [[0, .01], [11079, .02], [26264, .04], [41452, .06], [57542, .08], [72724, .093], [371479, .103], [445771, .113], [742953, .123], [1000000, .133]];
+  var CA_J = [[0, .01], [22158, .02], [52528, .04], [82904, .06], [115084, .08], [145448, .093], [742958, .103], [891542, .113], [1000000, .123], [1485906, .133]];
+  var NY_S = [[0, .039], [8500, .044], [11700, .0515], [13900, .054], [80650, .059], [215400, .0685], [1077550, .0965], [5000000, .103], [25000000, .109]];
+  var NY_J = [[0, .039], [17150, .044], [23600, .0515], [27900, .054], [161550, .059], [323200, .0685], [2155350, .0965], [5000000, .103], [25000000, .109]];
+  var NYC_S = [[0, .03078], [12000, .03762], [25000, .03819], [50000, .03876]];
+  var NYC_J = [[0, .03078], [21600, .03762], [45000, .03819], [90000, .03876]];
+  var OR_S = [[0, .0475], [4550, .0675], [11400, .0875], [125000, .099]];
+  var OR_J = [[0, .0475], [9100, .0675], [22800, .0875], [250000, .099]];
+
+  var STATES = {
+    CA: { name: 'California', rates: '1% to 13.3%', calc: function (c) {
+      /* California does not allow the HSA deduction, so it is added back. */
+      var inc = Math.max(0, c.agi + c.hsa - (c.joint ? 11080 : 5540));
+      return Math.max(0, progressive(inc, c.joint ? CA_J : CA_S) - (c.joint ? 306 : 153));
+    } },
+    NY: { name: 'New York', rates: '3.9% to 10.9%', calc: function (c) {
+      return progressive(Math.max(0, c.agi - (c.joint ? 16050 : 8000)), c.joint ? NY_J : NY_S);
+    } },
+    OR: { name: 'Oregon', rates: '4.75% to 9.9%', calc: function (c) {
+      var t = progressive(Math.max(0, c.agi - (c.joint ? 5820 : 2910)), c.joint ? OR_J : OR_S);
+      var credit = c.agi <= (c.joint ? 200000 : 100000) ? (c.joint ? 512 : 256) : 0;
+      return Math.max(0, t - credit);
+    } },
+    CO: { name: 'Colorado', rates: 'flat 4.4%', calc: function (c) { return c.fedTaxable * .044; } },
+    IL: { name: 'Illinois', rates: 'flat 4.95%', calc: flat(.0495, 2925, 5850) },
+    MA: { name: 'Massachusetts', rates: '5%, plus 4% over $1,083,150', calc: function (c) {
+      var inc = Math.max(0, c.agi - (c.joint ? 8800 : 4400));
+      return inc * .05 + Math.max(0, inc - 1083150) * .04;
+    } },
+    AZ: { name: 'Arizona', rates: 'flat 2.5%', calc: flat(.025, 8350, 16700) },
+    GA: { name: 'Georgia', rates: 'flat 4.99%', calc: flat(.0499, 15000, 30000) },
+    NC: { name: 'North Carolina', rates: 'flat 3.99%', calc: flat(.0399, 12750, 25500) },
+    TX: { name: 'Texas', rates: 'no income tax', calc: function () { return 0; } },
+    FL: { name: 'Florida', rates: 'no income tax', calc: function () { return 0; } },
+    TN: { name: 'Tennessee', rates: 'no income tax', calc: function () { return 0; } },
+    WA: { name: 'Washington', rates: 'no tax on wages', calc: function () { return 0; } },
+    XX: { name: 'Your state', rates: 'your own rate', calc: function (c) { return c.agi * (c.rate || 0) / 100; } }
+  };
+
+  /* One person's monthly costs: Numbeo household estimate, snapshot of 1 June 2026.
+     rent = one-bedroom in the city centre; total = all living costs excluding rent. */
+  var TYPICAL_US = 2930;   /* typical US city, rent included */
+  var CITIES = [
+    { id: 'sf',  chip: 'SF',        name: 'San Francisco, CA', st: 'CA', rent: 3524, groceries: 560, transport: 88.5,  utilities: 314, total: 1702, sales: 8.625 },
+    { id: 'nyc', chip: 'NYC',       name: 'New York City, NY', st: 'NY', rent: 4299, groceries: 523, transport: 135,   utilities: 331, total: 1797, sales: 8.875, local: true },
+    { id: 'la',  chip: 'LA',        name: 'Los Angeles, CA',   st: 'CA', rent: 2839, groceries: 469, transport: 105,   utilities: 322, total: 1478, sales: 9.5 },
+    { id: 'sea', chip: 'Seattle',   name: 'Seattle, WA',       st: 'WA', rent: 2363, groceries: 535, transport: 108,   utilities: 376, total: 1652, sales: 10.25 },
+    { id: 'bos', chip: 'Boston',    name: 'Boston, MA',        st: 'MA', rent: 3477, groceries: 486, transport: 90,    utilities: 311, total: 1518, sales: 6.25 },
+    { id: 'aus', chip: 'Austin',    name: 'Austin, TX',        st: 'TX', rent: 1970, groceries: 401, transport: 41.25, utilities: 270, total: 1227, sales: 8.25 },
+    { id: 'den', chip: 'Denver',    name: 'Denver, CO',        st: 'CO', rent: 2079, groceries: 456, transport: 88,    utilities: 293, total: 1395, sales: 8.81 },
+    { id: 'mia', chip: 'Miami',     name: 'Miami, FL',         st: 'FL', rent: 2920, groceries: 507, transport: 113,   utilities: 257, total: 1523, sales: 7.0 },
+    { id: 'chi', chip: 'Chicago',   name: 'Chicago, IL',       st: 'IL', rent: 2471, groceries: 422, transport: 75,    utilities: 278, total: 1338, sales: 10.25 },
+    { id: 'pdx', chip: 'Portland',  name: 'Portland, OR',      st: 'OR', rent: 2088, groceries: 481, transport: 100,   utilities: 342, total: 1454, sales: 0 },
+    { id: 'bna', chip: 'Nashville', name: 'Nashville, TN',     st: 'TN', rent: 1878, groceries: 420, transport: 65,    utilities: 339, total: 1315, sales: 9.25 },
+    { id: 'phx', chip: 'Phoenix',   name: 'Phoenix, AZ',       st: 'AZ', rent: 1787, groceries: 426, transport: 64,    utilities: 359, total: 1368, sales: 8.6 },
+    { id: 'atl', chip: 'Atlanta',   name: 'Atlanta, GA',       st: 'GA', rent: 1968, groceries: 456, transport: 99,    utilities: 318, total: 1412, sales: 8.9 },
+    { id: 'rdu', chip: 'Raleigh',   name: 'Raleigh, NC',       st: 'NC', rent: 1698, groceries: 408, transport: 40,    utilities: 282, total: 1202, sales: 7.25 },
+    { id: 'san', chip: 'San Diego', name: 'San Diego, CA',     st: 'CA', rent: 3332, groceries: 436, transport: 72,    utilities: 343, total: 1425, sales: 7.75 }
+  ];
+
+  /* ------------------------------------------------------------------
+     Calculation
+  ------------------------------------------------------------------ */
+  function compute(inp, city) {
+    var joint = inp.status === 'mfj';
+    var pre = inp.k401 + inp.hsa + inp.other;
+    var agi = Math.max(0, inp.gross - pre);
+    var fedTaxable = Math.max(0, agi - FED.std[inp.status]);
+    var federal = progressive(fedTaxable, FED.brackets[inp.status]);
+    /* 401(k) deferrals still count as Social Security and Medicare wages. HSA and other payroll deductions do not. */
+    var ficaWages = Math.max(0, inp.gross - inp.hsa - inp.other);
+    var ss = Math.min(ficaWages, FED.ssBase) * FED.ssRate;
+    var medicare = ficaWages * FED.medRate + Math.max(0, ficaWages - FED.addlMedOver[inp.status]) * FED.addlMedRate;
+    var ctx = { agi: agi, hsa: inp.hsa, fedTaxable: fedTaxable, joint: joint, rate: city.rate };
+    var state = STATES[city.st].calc(ctx);
+    var local = city.local ? progressive(Math.max(0, agi - (joint ? 16050 : 8000)), joint ? NYC_J : NYC_S) : 0;
+    var totalTax = federal + state + local + ss + medicare;
+    var takeHome = inp.gross - totalTax - pre;
+
+    var other = Math.max(0, city.total - city.groceries - city.transport - city.utilities);
+    var salesTax = other * city.sales / 100;
+    var monthly = city.rent + city.total + salesTax;
+    return {
+      federal: federal, state: state, local: local, ss: ss, medicare: medicare, totalTax: totalTax,
+      rate: inp.gross > 0 ? totalTax / inp.gross * 100 : 0, takeHome: takeHome,
+      other: other, salesTax: salesTax, monthly: monthly, annual: monthly * 12,
+      net: takeHome - monthly * 12
+    };
+  }
+
+  /* ------------------------------------------------------------------
+     UI
+  ------------------------------------------------------------------ */
+  var $ = function (id) { return document.getElementById(id); };
+  var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  var fmt = function (n) { return (n < 0 ? '−' : '') + money.format(Math.abs(Math.round(n))); };
+  var num = function (el) { return parseInt(String(el.value).replace(/[^\d]/g, ''), 10) || 0; };
+  var selected = CITIES[0];
+
+  function commaInput(el) {
+    el.addEventListener('input', function () {
+      var digits = el.value.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '');
+      el.value = digits ? Number(digits).toLocaleString('en-US') : '';
+      render();
+    });
+    el.addEventListener('blur', function () { if (!el.value) { el.value = '0'; render(); } });
+  }
+  ['gross', 'k401', 'hsa', 'other'].forEach(function (id) { commaInput($(id)); });
+  $('status').addEventListener('change', render);
+
+  /* Custom city: the visitor's own monthly costs */
+  var CUSTOM = { id: 'custom', chip: 'Custom', custom: true }, customTouched = false;
+  var esc = function (t) { return String(t).replace(/[&<>"']/g, function (ch) { return '&#' + ch.charCodeAt(0) + ';'; }); };
+  var dec = function (el) { return parseFloat(el.value) || 0; };
+  $('c-state').innerHTML = Object.keys(STATES).filter(function (k) { return k !== 'XX'; })
+    .sort(function (a, b) { return STATES[a].name < STATES[b].name ? -1 : 1; })
+    .map(function (k) { return '<option value="' + k + '">' + STATES[k].name + ' (' + STATES[k].rates + ')</option>' + (k === 'NY' ? '<option value="NYC">New York, with New York City tax</option>' : ''); }).join('') +
+    '<option value="XX">Another state: enter my own rate</option>';
+  var TYPICAL = { id: 'us', name: 'Typical US city', rent: 1699, groceries: 396, transport: 60, utilities: 284, total: 1229 };
+  var scaleOn = true;
+  $('c-base').innerHTML = CITIES.map(function (c) { return '<option value="' + c.id + '">' + c.name + '</option>'; }).join('') + '<option value="us">Somewhere else (use the typical US city)</option>';
+  $('c-base').addEventListener('change', render);
+  function baseCity() { var id = $('c-base').value; return id === 'us' ? TYPICAL : CITIES.filter(function (c) { return c.id === id; })[0]; }
+  /* What the visitor's lifestyle would cost in another city: each category of the other city
+     is multiplied by how the visitor's spending compares with the typical figure where they live now. */
+  function scaledCity(other, mine, base) {
+    var ratio = function (a, b) { return b > 0 ? a / b : 1; };
+    var rest = function (c) { return Math.max(0, c.total - c.groceries - c.transport - c.utilities); };
+    var out = { id: other.id, chip: other.chip, name: other.name, st: other.st, local: other.local, sales: other.sales };
+    out.rent = other.rent * ratio(mine.rent, base.rent);
+    out.groceries = other.groceries * ratio(mine.groceries, base.groceries);
+    out.transport = other.transport * ratio(mine.transport, base.transport);
+    out.utilities = other.utilities * ratio(mine.utilities, base.utilities);
+    out.total = out.groceries + out.transport + out.utilities + rest(other) * ratio(rest(mine), rest(base));
+    out.rentRatio = ratio(mine.rent, base.rent);
+    return out;
+  }
+  function fillCustom(from) {
+    var set = function (id, v) { $(id).value = Math.round(v).toLocaleString('en-US'); };
+    set('c-rent', from.rent); set('c-utilities', from.utilities); set('c-groceries', from.groceries); set('c-transport', from.transport);
+    set('c-other', Math.max(0, from.total - from.groceries - from.transport - from.utilities));
+    $('c-sales').value = from.sales;
+    $('c-state').value = from.local ? 'NYC' : from.st;
+    $('c-base').value = from.id;
+  }
+  function readCustom() {
+    var sv = $('c-state').value, groceries = num($('c-groceries')), transport = num($('c-transport')), utilities = num($('c-utilities'));
+    return {
+      id: 'custom', custom: true, name: $('c-name').value.trim(), st: sv === 'NYC' ? 'NY' : sv, local: sv === 'NYC',
+      rate: Math.min(20, Math.max(0, dec($('c-rate')))), rent: num($('c-rent')), groceries: groceries, transport: transport, utilities: utilities,
+      total: groceries + transport + utilities + num($('c-other')), sales: Math.min(20, Math.max(0, dec($('c-sales'))))
+    };
+  }
+  ['c-rent', 'c-utilities', 'c-groceries', 'c-transport', 'c-other'].forEach(function (id) { commaInput($(id)); $(id).addEventListener('input', function () { customTouched = true; }); });
+  ['c-sales', 'c-rate'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      var v = $(id).value.replace(/[^\d.]/g, ''), dot = v.indexOf('.');
+      if (dot >= 0) v = v.slice(0, dot + 1) + v.slice(dot + 1).replace(/\./g, '');
+      $(id).value = v; customTouched = true; render();
+    });
+  });
+  $('c-name').addEventListener('input', render);
+  $('c-state').addEventListener('change', function () { customTouched = true; render(); });
+
+  $('cities').innerHTML = CITIES.concat([CUSTOM]).map(function (c) {
+    return '<button class="chip" data-city="' + c.id + '" aria-pressed="' + (c === selected) + '">' + c.chip + '</button>';
+  }).join('');
+  $('cities').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-city]'); if (!b) return;
+    var id = b.getAttribute('data-city');
+    if (id === 'custom') { if (!customTouched && !selected.custom) fillCustom(selected); selected = CUSTOM; }
+    else selected = CITIES.filter(function (c) { return c.id === id; })[0];
+    [].forEach.call($('cities').children, function (x) { x.setAttribute('aria-pressed', x === b); });
+    $('custom').hidden = !selected.custom;
+    render();
+    if (selected.custom) $('c-name').focus();
+  });
+
+  /* Comparison city */
+  $('cmp').innerHTML = '<option value="">No comparison</option>' + CITIES.map(function (c) { return '<option value="' + c.id + '">' + c.name + '</option>'; }).join('');
+  $('cmp').addEventListener('change', render);
+  $('swap').addEventListener('click', function () {
+    var other = CITIES.filter(function (c) { return c.id === $('cmp').value; })[0];
+    if (!other || selected.custom) return;
+    var was = selected; selected = other; $('cmp').value = was.id;
+    [].forEach.call($('cities').children, function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-city') === selected.id); });
+    render();
+  });
+  $('out').addEventListener('click', function (e) { if (e.target.closest('[data-scale]')) { scaleOn = !scaleOn; render(); var bt = document.querySelector('[data-scale]'); if (bt) bt.focus(); } });
+  /* The salary that leaves the same amount in another city, found by bisection */
+  function salaryToMatch(inp, city, target) {
+    var lo = inp.k401 + inp.hsa + inp.other, hi = 5000000;
+    var net = function (g) { return compute({ gross: g, status: inp.status, k401: inp.k401, hsa: inp.hsa, other: inp.other }, city).net; };
+    if (net(hi) < target) return null;
+    for (var i = 0; i < 60; i++) { var mid = (lo + hi) / 2; if (net(mid) < target) lo = mid; else hi = mid; }
+    return Math.round(hi / 100) * 100;
+  }
+
+  function row(label, value, cls) { return '<div class="row' + (cls ? ' ' + cls : '') + '"><span>' + label + '</span><span>' + value + '</span></div>'; }
+
+  function render() {
+    var status = $('status').value, joint = status === 'mfj';
+    var k401Max = FED.k401 * (joint ? 2 : 1), hsaMax = FED.hsaFamily;
+    var inp = { gross: num($('gross')), status: status, k401: num($('k401')), hsa: num($('hsa')), other: num($('other')) };
+
+    var k401Over = inp.k401 > k401Max, hsaOver = inp.hsa > hsaMax;
+    $('k401-hint').textContent = k401Over ? 'Counted as ' + fmt(k401Max) + ', the 2026 limit' + (joint ? ' for two earners.' : '.') : '2026 limit: ' + fmt(FED.k401) + (joint ? ' per person.' : '.');
+    $('k401-hint').className = k401Over ? 'warn' : '';
+    $('hsa-hint').textContent = hsaOver ? 'Counted as ' + fmt(hsaMax) + ', the 2026 family limit.' : '2026 limit: ' + fmt(FED.hsaSelf) + ' self-only, ' + fmt(FED.hsaFamily) + ' family.';
+    $('hsa-hint').className = hsaOver ? 'warn' : '';
+    inp.k401 = Math.min(inp.k401, k401Max); inp.hsa = Math.min(inp.hsa, hsaMax);
+
+    var city = selected.custom ? readCustom() : selected;
+    $('c-rate-field').hidden = !(city.custom && city.st === 'XX');
+    var st = STATES[city.st], col = (city.rent + city.total) / TYPICAL_US;
+    var stRates = city.st === 'XX' ? 'flat ' + city.rate + '%' : st.rates;
+    var cityLabel = city.custom ? (city.name ? esc(city.name) : 'Your city') : city.name;
+    $('cityinfo').innerHTML =
+      '<dt>Selected</dt><dd>' + cityLabel + (city.custom ? ' (custom)' : '') + '</dd>' +
+      '<dt>State income tax</dt><dd>' + st.name + ' (' + stRates + ')' + (city.local ? ', plus New York City tax' : '') + '</dd>' +
+      '<dt>Cost of living</dt><dd>' + col.toFixed(2) + '× the typical US city</dd>' +
+      '<dt>Sales tax</dt><dd>' + (city.sales ? city.sales + '%' : 'None') + '</dd>';
+
+    var res = $('results');
+    if (inp.gross <= 0) { res.classList.remove('show'); $('out').innerHTML = '<p class="note">Enter your annual gross income to see your results.</p>'; res.classList.add('show'); return; }
+    var pre = inp.k401 + inp.hsa + inp.other;
+    if (pre > inp.gross) { $('out').innerHTML = '<p class="note">Your pre-tax deductions are larger than your income. Lower them to see your results.</p>'; res.classList.add('show'); return; }
+
+    var r = compute(inp, city);
+    var shortName = city.custom ? (city.name ? esc(city.name) : 'your city') : city.name.split(',')[0];
+    /* comparison */
+    [].forEach.call($('cmp').options, function (o) { o.disabled = !city.custom && o.value === city.id; });
+    if (!city.custom && $('cmp').value === city.id) $('cmp').value = '';
+    var other = CITIES.filter(function (c) { return c.id === $('cmp').value; })[0], cmpHtml = '';
+    $('swap').hidden = !(other && !city.custom);
+    if (other) {
+      var nameB = other.name.split(',')[0], scaled = city.custom && scaleOn, base = city.custom ? baseCity() : null;
+      var otherUse = scaled ? scaledCity(other, city, base) : other, tools = '';
+      if (city.custom) {
+        var baseName = base.id === 'us' ? 'the US' : base.name.split(',')[0];
+        tools = '<div class="tools"><button class="chip" data-scale aria-pressed="' + scaled + '">Scale to my spending</button><span>' +
+          (scaled ? nameB + ' is adjusted to your lifestyle. Your rent is ' + otherUse.rentRatio.toFixed(2) + '× the typical rent in ' + baseName + ', so ' + nameB + '’s rent is counted at ' + otherUse.rentRatio.toFixed(2) + '× too. Other costs are adjusted the same way.'
+                  : nameB + ' shows typical costs for one person in a central one-bedroom, which may not match your household.') + '</span></div>';
+      }
+      var rb = compute(inp, otherUse), diff = rb.net - r.net, need = salaryToMatch(inp, otherUse, r.net);
+      var cell = function (a, b, better) { return '<span class="v' + (better === 'a' ? ' win' : '') + '">' + a + '</span><span class="v' + (better === 'b' ? ' win' : '') + '">' + b + '</span>'; };
+      var lead = Math.abs(diff) < 1 ? 'You’d keep the same amount in both cities.' :
+        'You’d keep <strong' + (diff < 0 ? ' class="neg"' : '') + '>' + fmt(Math.abs(diff)) + (diff > 0 ? ' more' : ' less') + '</strong> a year in ' + nameB + ' than in ' + shortName + '.';
+      var needTxt = need === null ? '' : '<p class="note">To have the same ' + fmt(r.net) + ' left over in ' + nameB + ', you’d need a salary of about <strong>' + fmt(need) + '</strong>, ' +
+        (need === inp.gross ? 'the same as now.' : fmt(Math.abs(need - inp.gross)) + (need < inp.gross ? ' less' : ' more') + ' than now.') + '</p>';
+      var capA = shortName.charAt(0).toUpperCase() + shortName.slice(1);
+      cmpHtml = '<div class="block cmp"><h3>' + capA + ' vs ' + nameB + '</h3><p class="lead">' + lead + '</p>' + tools + '<div class="cmpgrid">' +
+        '<span></span><span class="h">' + (city.custom ? (city.name ? esc(city.name) : 'Yours') : city.chip) + '</span><span class="h">' + other.chip + '</span>' +
+        '<span class="l">Total taxes</span>' + cell(fmt(r.totalTax), fmt(rb.totalTax)) +
+        '<span class="l">Effective rate</span>' + cell(r.rate.toFixed(1) + '%', rb.rate.toFixed(1) + '%') +
+        '<span class="l">Take-home pay</span>' + cell(fmt(r.takeHome), fmt(rb.takeHome)) +
+        '<span class="l">Monthly rent</span>' + cell(fmt(city.rent), fmt(otherUse.rent)) +
+        '<span class="l">Monthly expenses</span>' + cell(fmt(r.monthly), fmt(rb.monthly)) +
+        '<span class="line"></span>' +
+        '<span class="l strong">Net remaining a year</span>' + cell(fmt(r.net), fmt(rb.net), diff > 0 ? 'b' : diff < 0 ? 'a' : '') +
+        '<span class="l">Monthly remaining</span>' + cell(fmt(r.net / 12), fmt(rb.net / 12)) +
+        '</div>' + needTxt + '</div>';
+    }
+    $('out').innerHTML = cmpHtml +
+      '<div class="block"><h3>Tax breakdown' + (other ? ' for ' + shortName : '') + '</h3>' +
+        row('Federal income tax', fmt(r.federal)) +
+        row(st.name + ' income tax', fmt(r.state)) +
+        (city.local ? row('New York City income tax', fmt(r.local)) : '') +
+        row('Social Security', fmt(r.ss)) +
+        row('Medicare', fmt(r.medicare)) +
+        row('Total taxes', fmt(r.totalTax), 'sum') +
+        row('Effective rate', r.rate.toFixed(1) + '%') +
+        row('Take-home pay', fmt(r.takeHome)) +
+      '</div>' +
+      '<div class="block"><h3>Monthly cost of living in ' + shortName + '</h3>' +
+        row(city.custom ? 'Rent or mortgage' : 'Rent, one-bedroom in the centre', fmt(city.rent)) +
+        row('Utilities', fmt(city.utilities)) +
+        row('Groceries', fmt(city.groceries)) +
+        row('Transportation', fmt(city.transport)) +
+        row('Eating out, leisure and other', fmt(r.other)) +
+        row('Sales tax impact', fmt(r.salesTax)) +
+        row('Monthly expenses', fmt(r.monthly), 'sum') +
+        row('Annual expenses', fmt(r.annual)) +
+        '<p class="note">' + (city.custom ? 'Your own numbers.' : 'For one person.') + ' Sales tax is applied to eating out, leisure and other spending.</p>' +
+      '</div>' +
+      '<div class="block"><h3>Bottom line</h3>' +
+        row('Annual take-home', fmt(r.takeHome)) +
+        row('Annual expenses', fmt(-r.annual)) +
+        row('Net remaining', fmt(r.net), 'sum big' + (r.net < 0 ? ' neg' : '')) +
+        row('Monthly remaining', fmt(r.net / 12)) +
+        (r.net < 0 ? '<p class="note">Costs are higher than take-home pay at this income. A roommate or a place outside the centre changes the picture a lot.</p>' : '') +
+      '</div>';
+    res.classList.add('show');
+  }
+
+  /* theme toggle */
+  var root = document.documentElement;
+  function isDark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }
+  function paintTheme() { var d = isDark(); $('theme-icon').textContent = d ? '🌙' : '☀'; $('theme-text').textContent = d ? 'Dark' : 'Light'; }
+  try { var saved = localStorage.getItem('theme'); if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved); } catch (e) { }
+  $('theme').addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) { }
+    paintTheme();
+  });
+  paintTheme();
+
+  /* ------------------------------------------------------------------
+     Header illustration: same isometric helpers as the city portfolio
+  ------------------------------------------------------------------ */
+  var TW = 88, TH = 44, pts = [];
+  function iso(x, y, z) { var p = [(x - y) * TW / 2, (x + y) * TH / 2 - (z || 0)]; pts.push(p); return p; }
+  function P(a) { return a.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
+  function poly(a, fill) { return '<polygon points="' + P(a) + '" fill="' + fill + '" stroke="' + fill + '" stroke-width=".6" stroke-linejoin="round"/>'; }
+  function box(x, y, w, d, h, c, z0, fh) {
+    z0 = z0 || 0; fh = fh || 14;
+    var z1 = z0 + h, s = '';
+    s += poly([iso(x, y + d, z0), iso(x + w, y + d, z0), iso(x + w, y + d, z1), iso(x, y + d, z1)], c.l);
+    s += poly([iso(x + w, y, z0), iso(x + w, y + d, z0), iso(x + w, y + d, z1), iso(x + w, y, z1)], c.r);
+    if (c.wl) for (var i = 0, n = Math.floor((h - 4) / fh); i < n; i++) {
+      var a = z0 + 4 + i * fh + fh * .28, b = a + fh * .42;
+      s += poly([iso(x + .14, y + d, a), iso(x + w - .14, y + d, a), iso(x + w - .14, y + d, b), iso(x + .14, y + d, b)], c.wl);
+      s += poly([iso(x + w, y + .14, a), iso(x + w, y + d - .14, a), iso(x + w, y + d - .14, b), iso(x + w, y + .14, b)], c.wr);
+    }
+    s += poly([iso(x, y, z1), iso(x + w, y, z1), iso(x + w, y + d, z1), iso(x, y + d, z1)], c.t);
+    return s;
+  }
+  var C = {
+    grass: { t: '#7fc241', l: '#8c6239', r: '#6f4b2b' },
+    cream: { t: '#f7edd6', l: '#e3d5b6', r: '#c9b994', wl: '#9cc4e0', wr: '#7fa9c8' },
+    brick: { t: '#f2d2c0', l: '#e39a7b', r: '#c97b5c', wl: '#fbe9df', wr: '#ebc9b8' },
+    home:  { t: '#ffffff', l: '#f4efe6', r: '#d9d0bf', wl: '#f7d679', wr: '#e8be5a' },
+    glass: { t: '#d6eaf8', l: '#8db9dc', r: '#6a95be', wl: '#e8f4fc', wr: '#c5ddf0' },
+    red:   { t: '#ee5a4c', l: '#cf3f33', r: '#a82e25' },
+    stone: { t: '#fbfbfb', l: '#e9e9ea', r: '#c9ccd1' }
+  };
+  function tree(x, y) { var b = iso(x, y, 0); return '<rect x="' + (b[0] - 2) + '" y="' + (b[1] - 10) + '" width="4" height="10" fill="#6b4a2b"/><circle cx="' + b[0] + '" cy="' + (b[1] - 19) + '" r="11" fill="#3e9b3a"/><circle cx="' + (b[0] - 3) + '" cy="' + (b[1] - 22) + '" r="6" fill="#5dbb4b"/>'; }
+  function tag(x, y, z, label, col) {
+    var p = iso(x, y, z), w = Math.round(30 + label.length * 7.4);
+    pts.push([p[0] - w / 2, p[1] - 30], [p[0] + w / 2, p[1] - 30]);
+    return '<g class="tag" transform="translate(' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ')"><path d="M-6 -2 L0 7 L6 -2Z" fill="#fff"/><rect x="' + (-w / 2) + '" y="-28" width="' + w + '" height="27" rx="13.5" fill="#fff"/>' +
+      '<circle cx="' + (-w / 2 + 14) + '" cy="-14.5" r="4.5" fill="' + col + '"/><text x="' + (-w / 2 + 24) + '" y="-10">' + label + '</text></g>';
+  }
+  function plot(x0, y0, x1, y1) { return box(x0, y0, x1 - x0, y1 - y0, 10, C.grass, -10); }
+  function home(x, y, w, d, h, body) {
+    return box(x, y, w, d, h, body, 0, 13) + box(x - .08, y - .08, w + .16, d + .16, 5, C.red, h) +
+      poly([iso(x + .2, y + d, 0), iso(x + .48, y + d, 0), iso(x + .48, y + d, 12), iso(x + .2, y + d, 12)], '#8a5a34');
+  }
+  function pine(x, y, k) {
+    var b = iso(x, y, 0);
+    return '<rect x="' + (b[0] - 1.5) + '" y="' + (b[1] - 6) + '" width="3" height="6" fill="#6b4a2b"/>' +
+      '<polygon points="' + (b[0] - 8 * k) + ',' + (b[1] - 5) + ' ' + (b[0] + 8 * k) + ',' + (b[1] - 5) + ' ' + b[0] + ',' + (b[1] - 24 * k) + '" fill="#2f7d32"/>' +
+      '<polygon points="' + (b[0] - 6 * k) + ',' + (b[1] - 15 * k) + ' ' + (b[0] + 6 * k) + ',' + (b[1] - 15 * k) + ' ' + b[0] + ',' + (b[1] - 32 * k) + '" fill="#3c9a3e"/>';
+  }
+  function byId(id) { return CITIES.filter(function (c) { return c.id === id; })[0]; }
+  function perMonth(c) { return money.format(c.rent + c.total) + '/mo'; }
+  var ORG = { t: '#e8604c', l: '#c0362c', r: '#8f261f' }, g = '';
+
+  /* ---- Seattle: a small house in front of Mount Rainier ---- */
+  (function () {
+    var x = 0, y = 6.2, cx = .5, cy = 4.85, sz = 1.9, hh = 92, t = .44;
+    var lerp = function (a, b, k) { return iso(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k); };
+    var D = [cx - sz / 2, cy + sz / 2, 0], Cc = [cx + sz / 2, cy + sz / 2, 0], Bb = [cx + sz / 2, cy - sz / 2, 0], E = [cx, cy, hh];
+    g += plot(-.55, 3.8, 1.55, 7.65);
+    g += poly([iso(D[0], D[1]), iso(Cc[0], Cc[1]), iso(E[0], E[1], hh)], '#8fb3cc') + poly([iso(Bb[0], Bb[1]), iso(Cc[0], Cc[1]), iso(E[0], E[1], hh)], '#6b8fab');
+    /* the big snow cap, with a slightly uneven snow line */
+    g += poly([iso(E[0], E[1], hh), lerp(E, D, t), lerp(E, [cx, cy + sz / 2, 0], t + .08), lerp(E, Cc, t - .04)], '#ffffff');
+    g += poly([iso(E[0], E[1], hh), lerp(E, Cc, t - .04), lerp(E, [cx + sz / 2, cy, 0], t + .07), lerp(E, Bb, t)], '#dfe9f2');
+    g += pine(-.3, 6.0, .8) + pine(1.3, 5.95, .7) + home(x, y, 1, 1, 20, C.home);
+    g += tag(.2, 7.0, 30, 'Seattle ' + perMonth(byId('sea')), '#2cb67d');
+  })();
+
+  /* ---- San Francisco: a medium house in front of the Golden Gate Bridge ---- */
+  (function () {
+    var x = 2.3, y = 3.55, x0 = 1.85, x1 = 4.15, xa = 2.5, xb = 3.5, zt = 76, zd = 15;
+    var cable = function (yy, ax, az, bx2, bz, cz) {
+      var A = iso(ax, yy, az), M = iso((ax + bx2) / 2, yy, cz), Bq = iso(bx2, yy, bz), o = '';
+      o += '<path d="M' + A[0].toFixed(1) + ',' + A[1].toFixed(1) + ' Q' + M[0].toFixed(1) + ',' + M[1].toFixed(1) + ' ' + Bq[0].toFixed(1) + ',' + Bq[1].toFixed(1) + '" fill="none" stroke="#c0362c" stroke-width="2.2" stroke-linecap="round"/>';
+      for (var q = 1; q < 5; q++) { var k = q / 5, u = 1 - k; o += '<line x1="' + (u * u * A[0] + 2 * u * k * M[0] + k * k * Bq[0]).toFixed(1) + '" y1="' + (u * u * A[1] + 2 * u * k * M[1] + k * k * Bq[1]).toFixed(1) + '" x2="' + iso(ax + (bx2 - ax) * k, yy, zd)[0].toFixed(1) + '" y2="' + iso(ax + (bx2 - ax) * k, yy, zd)[1].toFixed(1) + '" stroke="#c0362c" stroke-width=".8"/>'; }
+      return o;
+    };
+    var cables = function (yy) { return cable(yy, x0, zd + 2, xa, zt, 26) + cable(yy, xa, zt, xb, zt, -12) + cable(yy, xb, zt, x1, zd + 2, 26); };
+    g += plot(x0, 1.95, x1, 5.3);
+    /* a strip of bay behind the house */
+    g += poly([iso(x0, 1.95), iso(x1, 1.95), iso(x1, 3.0), iso(x0, 3.0)], '#4fb8e8') + poly([iso(x1, 1.95, 0), iso(x1, 3.0, 0), iso(x1, 3.0, -10), iso(x1, 1.95, -10)], '#3a93c2');
+    g += box(xa - .06, 2.22, .12, .1, zt, ORG) + box(xb - .06, 2.22, .12, .1, zt, ORG) + cables(2.27);
+    g += box(x0, 2.3, x1 - x0, .4, 3, { t: '#565b63', l: '#c0362c', r: '#8f261f' }, zd - 3);
+    [38, 62].forEach(function (z) { g += box(xa - .06, 2.22, .12, .56, 4, ORG, z) + box(xb - .06, 2.22, .12, .56, 4, ORG, z); });
+    g += box(xa - .06, 2.68, .12, .1, zt, ORG) + box(xb - .06, 2.68, .12, .1, zt, ORG) + cables(2.73);
+    g += home(x, y, 1.4, 1.3, 34, C.cream) + tree(x + 1.6, y + 1.45);
+    g += tag(2.55, 4.65, 45, 'SF ' + perMonth(byId('sf')), '#f4b942');
+  })();
+
+  /* ---- New York: a large house in front of the Statue of Liberty ---- */
+  (function () {
+    var x = 4.9, y = .5, cx = 5.85, cy = -.65, PED = { t: '#f0e6cf', l: '#dccdaa', r: '#bfae88' };
+    g += plot(4.45, -1.4, 7.25, 2.65);
+    g += box(cx - .55, cy - .55, 1.1, 1.1, 7, C.stone) + box(cx - .35, cy - .35, .7, .7, 26, PED, 7);
+    var sp = iso(cx, cy, 33);
+    pts.push([sp[0] + 24, sp[1] - 116], [sp[0] - 20, sp[1] - 80]);
+    g += '<g transform="translate(' + sp[0].toFixed(1) + ',' + sp[1].toFixed(1) + ') scale(1.65)">' +
+      '<path d="M-9 0 L9 0 L6 -30 L-6 -30Z" fill="#7ec8b0"/><path d="M0 0 L9 0 L6 -30 L0 -30Z" fill="#62ae97"/>' +
+      '<rect x="-11.5" y="-25" width="5.5" height="10" rx="1" fill="#62ae97"/>' +
+      '<path d="M4 -28 L10 -52" stroke="#7ec8b0" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<rect x="7.5" y="-58" width="5.5" height="5" rx="1" fill="#62ae97"/><path d="M10.2 -68 q4.5 5 0 9.5 q-4.5 -4.5 0 -9.5Z" fill="#f4b942"/>' +
+      '<path d="M0 -39 L-7.5 -45 M0 -39 L-4 -47.5 M0 -39 L0 -48.5 M0 -39 L4 -47.5 M0 -39 L7.5 -45" stroke="#7ec8b0" stroke-width="1.7" stroke-linecap="round"/>' +
+      '<circle cx="0" cy="-35" r="5.2" fill="#7ec8b0"/></g>';
+    g += home(x, y, 1.9, 1.7, 54, C.brick) + tree(x + 2.1, y + 1.9);
+    g += tag(5.25, 1.95, 65, 'NYC ' + perMonth(byId('nyc')), '#e5483b');
+  })();
+
+  /* ---- the bank: columns, a flat roof and a coin on top ---- */
+  var bx = 8.0, by = -2.5;
+  g += box(bx - .45, by - .45, 2.7, 2.5, 10, C.grass, -10) + box(bx, by, 1.8, 1.6, 40, C.glass, 0, 13) + box(bx - .1, by - .1, 2.0, 1.8, 6, C.stone, 40);
+  [0.1, .55, 1.0, 1.45].forEach(function (o) { g += box(bx + o, by + 1.6, .14, .14, 34, C.stone); });
+  var coin = iso(bx + .9, by + .8, 66);
+  g += '<circle cx="' + coin[0] + '" cy="' + coin[1] + '" r="15" fill="#f4b942" stroke="#d98b1f" stroke-width="2.5"/><text x="' + coin[0] + '" y="' + (coin[1] + 6) + '" text-anchor="middle" font-family="Fredoka, Trebuchet MS, sans-serif" font-weight="600" font-size="18" fill="#7a4a06">$</text>';
+  pts.push([coin[0], coin[1] - 18]);
+  var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
+  var x0 = Math.min.apply(null, xs) - 10, y0 = Math.min.apply(null, ys) - 8, x1 = Math.max.apply(null, xs) + 10, y1 = Math.max.apply(null, ys) + 6;
+  var scene = $('scene');
+  scene.setAttribute('viewBox', x0.toFixed(0) + ' ' + y0.toFixed(0) + ' ' + (x1 - x0).toFixed(0) + ' ' + (y1 - y0).toFixed(0));
+  scene.innerHTML = g;
+
+  render();
+})();
+</script>
+</body>
+</html>
